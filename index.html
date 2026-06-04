@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TicketHub — Kenya's Event Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue-50: #E6F1FB;
+    --blue-100: #B5D4F4;
+    --blue-400: #378ADD;
+    --blue-600: #185FA5;
+    --blue-800: #0C447C;
+    --blue-900: #042C53;
+    --teal-50: #E1F5EE;
+    --teal-100: #9FE1CB;
+    --teal-400: #1D9E75;
+    --teal-600: #0F6E56;
+    --teal-800: #085041;
+    --amber-50: #FAEEDA;
+    --amber-100: #FAC775;
+    --amber-600: #854F0B;
+    --amber-800: #633806;
+    --gray-50: #F8F7F4;
+    --gray-100: #F1EFE8;
+    --gray-200: #D3D1C7;
+    --gray-400: #888780;
+    --gray-600: #5F5E5A;
+    --gray-800: #444441;
+    --gray-900: #2C2C2A;
+    --white: #FFFFFF;
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --font-body: 'DM Sans', sans-serif;
+    --font-display: 'DM Serif Display', serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    font-size: 15px;
+    color: var(--gray-900);
+    background: var(--gray-50);
+    line-height: 1.6;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--white);
+    border-bottom: 1px solid var(--gray-200);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%;
+    height: 64px;
+  }
+  .nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .nav-logo {
+    width: 34px; height: 34px; background: var(--blue-600);
+    border-radius: var(--radius-md);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .nav-logo svg { width: 18px; height: 18px; stroke: white; fill: none; stroke-width: 2; }
+  .nav-name { font-size: 17px; font-weight: 600; color: var(--gray-900); }
+  .nav-links { display: flex; align-items: center; gap: 28px; }
+  .nav-links a { font-size: 14px; color: var(--gray-600); text-decoration: none; transition: color .2s; }
+  .nav-links a:hover { color: var(--blue-600); }
+  .nav-actions { display: flex; gap: 10px; align-items: center; }
+  .btn { display: inline-flex; align-items: center; gap: 7px; padding: 9px 18px; border-radius: var(--radius-md); font-family: var(--font-body); font-size: 14px; font-weight: 500; cursor: pointer; border: none; transition: all .18s; }
+  .btn-ghost { background: transparent; color: var(--gray-700); border: 1px solid var(--gray-200); }
+  .btn-ghost:hover { background: var(--gray-100); }
+  .btn-primary { background: var(--blue-600); color: white; }
+  .btn-primary:hover { background: var(--blue-800); }
+  .btn-teal { background: var(--teal-400); color: white; }
+  .btn-teal:hover { background: var(--teal-600); }
+  .btn-lg { padding: 13px 28px; font-size: 15px; border-radius: var(--radius-lg); }
+  .btn-sm { padding: 6px 14px; font-size: 13px; }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--blue-900);
+    padding: 80px 5% 90px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      0deg, transparent, transparent 39px,
+      rgba(255,255,255,.04) 39px, rgba(255,255,255,.04) 40px
+    ),
+    repeating-linear-gradient(
+      90deg, transparent, transparent 39px,
+      rgba(255,255,255,.04) 39px, rgba(255,255,255,.04) 40px
+    );
+  }
+  .hero-content { position: relative; z-index: 1; }
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--blue-100); background: rgba(183,212,244,.15);
+    border: 1px solid rgba(183,212,244,.3);
+    padding: 5px 14px; border-radius: 999px; margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(32px, 5vw, 52px);
+    color: white; line-height: 1.15;
+    margin-bottom: 18px; max-width: 700px; margin-left: auto; margin-right: auto;
+  }
+  .hero p {
+    font-size: 16px; color: var(--blue-100);
+    max-width: 480px; margin: 0 auto 32px; line-height: 1.7;
+  }
+  .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .hero-stats {
+    display: flex; justify-content: center; gap: 48px; margin-top: 56px;
+    padding-top: 40px; border-top: 1px solid rgba(255,255,255,.1);
+    position: relative; z-index: 1;
+  }
+  .stat-num { font-family: var(--font-display); font-size: 28px; color: white; }
+  .stat-label { font-size: 12px; color: var(--blue-100); margin-top: 2px; }
+
+  /* ── SEARCH BAR ── */
+  .search-bar-wrap {
+    background: var(--white);
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--gray-200);
+    display: flex; align-items: center;
+    max-width: 640px; margin: 0 auto 32px;
+    overflow: hidden;
+  }
+  .search-field {
+    flex: 1; display: flex; align-items: center; gap: 10px;
+    padding: 12px 18px; border-right: 1px solid var(--gray-200);
+  }
+  .search-field svg { width: 16px; height: 16px; stroke: var(--gray-400); fill: none; stroke-width: 2; flex-shrink: 0; }
+  .search-field input {
+    border: none; outline: none; font-family: var(--font-body); font-size: 14px;
+    color: var(--gray-900); background: transparent; width: 100%;
+  }
+  .search-field input::placeholder { color: var(--gray-400); }
+  .search-cat {
+    padding: 12px 16px; border-right: 1px solid var(--gray-200);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .search-cat select {
+    border: none; outline: none; font-family: var(--font-body); font-size: 14px;
+    color: var(--gray-700); background: transparent; cursor: pointer;
+  }
+  .search-bar-wrap .btn-primary { border-radius: 0; padding: 14px 22px; }
+
+  /* ── SECTION ── */
+  .section { padding: 56px 5%; }
+  .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; }
+  .section-title { font-family: var(--font-display); font-size: 22px; color: var(--gray-900); }
+  .section-link { font-size: 13px; color: var(--blue-600); text-decoration: none; display: flex; align-items: center; gap: 4px; }
+  .section-link:hover { text-decoration: underline; }
+
+  /* ── CATEGORY PILLS ── */
+  .cat-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 32px; }
+  .cat-pill {
+    padding: 7px 16px; border-radius: 999px; border: 1px solid var(--gray-200);
+    font-size: 13px; color: var(--gray-600); background: var(--white); cursor: pointer;
+    transition: all .18s;
+  }
+  .cat-pill:hover, .cat-pill.active { background: var(--blue-600); color: white; border-color: var(--blue-600); }
+
+  /* ── EVENTS GRID ── */
+  .events-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+  .event-card {
+    background: var(--white); border-radius: var(--radius-xl);
+    border: 1px solid var(--gray-200); overflow: hidden;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .event-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,.08); }
+  .event-thumb {
+    height: 160px; display: flex; align-items: center; justify-content: center; position: relative;
+  }
+  .event-thumb svg { width: 48px; height: 48px; opacity: .7; }
+  .event-thumb.music { background: var(--blue-800); }
+  .event-thumb.gala { background: var(--teal-600); }
+  .event-thumb.conf { background: var(--amber-600); }
+  .event-thumb.sport { background: #3B1F6A; }
+  .event-badge {
+    position: absolute; top: 12px; left: 12px;
+    font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 999px;
+  }
+  .badge-music { background: rgba(183,212,244,.25); color: var(--blue-100); border: 1px solid rgba(183,212,244,.4); }
+  .badge-gala { background: rgba(93,202,165,.2); color: #9FE1CB; border: 1px solid rgba(93,202,165,.3); }
+  .badge-conf { background: rgba(250,199,117,.2); color: var(--amber-100); border: 1px solid rgba(250,199,117,.3); }
+  .badge-sport { background: rgba(255,255,255,.15); color: white; border: 1px solid rgba(255,255,255,.2); }
+  .event-body { padding: 18px; }
+  .event-name { font-size: 15px; font-weight: 600; color: var(--gray-900); margin-bottom: 8px; line-height: 1.35; }
+  .event-meta { display: flex; flex-direction: column; gap: 4px; margin-bottom: 14px; }
+  .event-meta-row { display: flex; align-items: center; gap: 7px; font-size: 13px; color: var(--gray-600); }
+  .event-meta-row svg { width: 14px; height: 14px; stroke: var(--gray-400); fill: none; stroke-width: 2; flex-shrink: 0; }
+  .event-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 14px; border-top: 1px solid var(--gray-100); }
+  .event-price { font-size: 16px; font-weight: 600; color: var(--gray-900); }
+  .event-price-label { font-size: 11px; color: var(--gray-400); font-weight: 400; }
+  .sold-bar-wrap { margin-top: 8px; }
+  .sold-bar-label { font-size: 11px; color: var(--gray-400); margin-bottom: 4px; display: flex; justify-content: space-between; }
+  .sold-bar { height: 4px; background: var(--gray-100); border-radius: 2px; overflow: hidden; }
+  .sold-bar-fill { height: 100%; border-radius: 2px; background: var(--blue-400); }
+  .sold-bar-fill.urgent { background: #E24B4A; }
+
+  /* ── BOOKING FLOW ── */
+  .booking-wrap {
+    background: var(--white); border-radius: var(--radius-xl);
+    border: 1px solid var(--gray-200); overflow: hidden; margin-top: 16px;
+  }
+  .booking-header {
+    padding: 28px 32px 24px;
+    border-bottom: 1px solid var(--gray-100);
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+  }
+  .booking-event-name { font-family: var(--font-display); font-size: 20px; color: var(--gray-900); margin-bottom: 4px; }
+  .booking-event-meta { font-size: 13px; color: var(--gray-600); }
+  .steps-bar { display: flex; align-items: center; gap: 0; }
+  .step-item { display: flex; align-items: center; gap: 8px; }
+  .step-circle {
+    width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center;
+    justify-content: center; font-size: 12px; font-weight: 600; flex-shrink: 0;
+  }
+  .step-circle.done { background: var(--teal-400); color: white; }
+  .step-circle.active { background: var(--blue-600); color: white; }
+  .step-circle.pending { background: var(--gray-100); color: var(--gray-400); border: 1px solid var(--gray-200); }
+  .step-name { font-size: 12px; font-weight: 500; }
+  .step-name.active { color: var(--blue-600); }
+  .step-name.done { color: var(--teal-600); }
+  .step-name.pending { color: var(--gray-400); }
+  .step-sep { width: 32px; height: 1px; background: var(--gray-200); margin: 0 4px; }
+
+  .booking-body { display: grid; grid-template-columns: 1fr 320px; gap: 0; }
+  @media(max-width: 700px){ .booking-body { grid-template-columns: 1fr; } }
+  .booking-main { padding: 28px 32px; border-right: 1px solid var(--gray-100); }
+  .booking-sidebar { padding: 28px 24px; }
+
+  .seat-stage {
+    background: var(--blue-900); color: var(--blue-100);
+    text-align: center; padding: 8px 0; font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+    border-radius: var(--radius-md) var(--radius-md) 0 0; margin-bottom: 0;
+  }
+  .seat-map-wrap {
+    border: 1px solid var(--gray-200); border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    padding: 20px; overflow-x: auto;
+  }
+  .seat-grid { display: flex; flex-direction: column; gap: 8px; align-items: center; }
+  .seat-row { display: flex; gap: 5px; align-items: center; }
+  .row-lbl { font-size: 11px; color: var(--gray-400); width: 16px; text-align: center; flex-shrink: 0; }
+  .seat {
+    width: 26px; height: 24px; border-radius: 4px 4px 2px 2px;
+    border: 1px solid var(--gray-200); background: var(--gray-50);
+    cursor: pointer; transition: all .15s; display: flex; align-items: center; justify-content: center;
+    font-size: 9px; color: transparent;
+  }
+  .seat:hover { background: var(--blue-50); border-color: var(--blue-400); }
+  .seat.taken { background: var(--gray-200); border-color: var(--gray-200); cursor: default; }
+  .seat.taken:hover { background: var(--gray-200); border-color: var(--gray-200); }
+  .seat.selected { background: var(--blue-600); border-color: var(--blue-600); color: white; }
+  .seat.vip { background: var(--amber-50); border-color: var(--amber-100); }
+  .seat.vip:hover { background: var(--amber-100); border-color: var(--amber-600); }
+  .seat.vip.selected { background: var(--amber-600); border-color: var(--amber-600); color: white; }
+  .seat-aisle { width: 20px; }
+  .seat-legend { display: flex; gap: 16px; margin-top: 16px; flex-wrap: wrap; }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--gray-600); }
+  .legend-dot { width: 14px; height: 13px; border-radius: 3px 3px 2px 2px; }
+
+  /* extras */
+  .extras-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+  .extra-card {
+    border: 1px solid var(--gray-200); border-radius: var(--radius-md); padding: 12px 14px;
+    cursor: pointer; transition: all .18s; display: flex; align-items: center; gap: 10px;
+  }
+  .extra-card:hover { border-color: var(--blue-400); background: var(--blue-50); }
+  .extra-card.selected { border-color: var(--blue-600); background: var(--blue-50); }
+  .extra-icon {
+    width: 32px; height: 32px; border-radius: var(--radius-sm); display: flex; align-items: center;
+    justify-content: center; flex-shrink: 0;
+  }
+  .extra-icon svg { width: 16px; height: 16px; fill: none; stroke-width: 2; }
+  .extra-label { font-size: 13px; font-weight: 500; color: var(--gray-900); }
+  .extra-price { font-size: 12px; color: var(--gray-400); }
+
+  /* order summary */
+  .summary-card {
+    background: var(--gray-50); border-radius: var(--radius-lg);
+    border: 1px solid var(--gray-200); padding: 18px;
+  }
+  .summary-title { font-size: 14px; font-weight: 600; margin-bottom: 14px; color: var(--gray-900); }
+  .summary-line { display: flex; justify-content: space-between; font-size: 13px; padding: 5px 0; color: var(--gray-700); }
+  .summary-line.muted { color: var(--gray-400); }
+  .summary-divider { border: none; border-top: 1px solid var(--gray-200); margin: 10px 0; }
+  .summary-total { display: flex; justify-content: space-between; font-size: 15px; font-weight: 600; color: var(--gray-900); padding: 6px 0; }
+  .mpesa-prompt {
+    margin-top: 14px; padding: 14px; border-radius: var(--radius-md);
+    background: var(--teal-50); border: 1px solid var(--teal-100);
+    display: flex; gap: 12px; align-items: flex-start;
+  }
+  .mpesa-logo {
+    width: 36px; height: 36px; background: var(--teal-400); border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .mpesa-logo svg { width: 18px; height: 18px; stroke: white; fill: none; stroke-width: 2; }
+  .mpesa-text { font-size: 12px; color: var(--teal-800); line-height: 1.5; }
+  .mpesa-text strong { font-weight: 600; }
+  .phone-input-row { display: flex; gap: 8px; margin-top: 10px; }
+  .phone-input {
+    flex: 1; border: 1px solid var(--gray-200); border-radius: var(--radius-md);
+    padding: 9px 12px; font-family: var(--font-body); font-size: 13px; color: var(--gray-900);
+    outline: none; transition: border-color .18s;
+  }
+  .phone-input:focus { border-color: var(--blue-400); }
+  .pay-btn {
+    width: 100%; margin-top: 14px; padding: 14px;
+    background: var(--blue-600); color: white; border: none;
+    border-radius: var(--radius-lg); font-family: var(--font-body);
+    font-size: 15px; font-weight: 600; cursor: pointer; transition: background .18s;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .pay-btn:hover { background: var(--blue-800); }
+  .pay-btn svg { width: 16px; height: 16px; stroke: white; fill: none; stroke-width: 2.5; }
+  .secure-note { font-size: 11px; color: var(--gray-400); text-align: center; margin-top: 8px; display: flex; align-items: center; justify-content: center; gap: 5px; }
+  .secure-note svg { width: 12px; height: 12px; stroke: var(--gray-400); fill: none; stroke-width: 2; }
+
+  /* ── CONFIRMATION ── */
+  .confirm-wrap { padding: 60px 5%; text-align: center; }
+  .confirm-icon-wrap {
+    width: 72px; height: 72px; background: var(--teal-50); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;
+    border: 2px solid var(--teal-100);
+  }
+  .confirm-icon-wrap svg { width: 32px; height: 32px; stroke: var(--teal-400); fill: none; stroke-width: 2.5; }
+  .confirm-heading { font-family: var(--font-display); font-size: 28px; color: var(--gray-900); margin-bottom: 8px; }
+  .confirm-sub { font-size: 15px; color: var(--gray-600); margin-bottom: 36px; }
+
+  .ticket-stub {
+    max-width: 380px; margin: 0 auto;
+    background: var(--white); border: 1px solid var(--gray-200);
+    border-radius: var(--radius-xl); overflow: hidden;
+  }
+  .stub-header { background: var(--blue-900); padding: 24px; color: white; }
+  .stub-event { font-family: var(--font-display); font-size: 18px; margin-bottom: 4px; }
+  .stub-venue { font-size: 13px; color: var(--blue-100); }
+  .stub-body { padding: 20px 24px; }
+  .stub-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+  .stub-field label { font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--gray-400); display: block; margin-bottom: 3px; }
+  .stub-field span { font-size: 14px; font-weight: 600; color: var(--gray-900); }
+  .stub-divider {
+    display: flex; align-items: center; margin: 0 -24px 20px; padding: 0 16px;
+    border-top: 2px dashed var(--gray-200); position: relative;
+  }
+  .stub-divider::before, .stub-divider::after {
+    content: ''; position: absolute;
+    width: 20px; height: 20px; border-radius: 50%; background: var(--gray-50);
+    border: 1px solid var(--gray-200); top: -11px;
+  }
+  .stub-divider::before { left: -10px; }
+  .stub-divider::after { right: -10px; }
+  .stub-qr {
+    display: flex; flex-direction: column; align-items: center;
+    gap: 10px; padding-bottom: 4px;
+  }
+  .qr-grid {
+    display: grid; grid-template-columns: repeat(7, 8px); grid-template-rows: repeat(7, 8px);
+    gap: 1px;
+  }
+  .qr-cell { background: var(--gray-900); border-radius: 1px; }
+  .qr-cell.w { background: transparent; }
+  .stub-ref { font-size: 13px; font-weight: 600; color: var(--gray-600); letter-spacing: .1em; }
+
+  /* ── ADMIN ── */
+  .admin-wrap { display: flex; min-height: 480px; border: 1px solid var(--gray-200); border-radius: var(--radius-xl); overflow: hidden; background: var(--white); }
+  .admin-sidebar { width: 200px; background: var(--blue-900); padding: 24px 0; flex-shrink: 0; }
+  .admin-brand { padding: 0 20px 20px; border-bottom: 1px solid rgba(255,255,255,.1); margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+  .admin-brand-name { font-size: 14px; font-weight: 600; color: white; }
+  .admin-nav-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 20px; font-size: 13px; cursor: pointer; transition: all .15s;
+    color: rgba(255,255,255,.6);
+  }
+  .admin-nav-item:hover { background: rgba(255,255,255,.07); color: white; }
+  .admin-nav-item.active { background: rgba(255,255,255,.12); color: white; border-right: 2px solid var(--blue-400); }
+  .admin-nav-item svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; flex-shrink: 0; }
+  .admin-main { flex: 1; padding: 28px; overflow: auto; background: var(--gray-50); }
+  .admin-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+  .admin-page-title { font-family: var(--font-display); font-size: 20px; color: var(--gray-900); }
+  .metrics-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 24px; }
+  @media(max-width:700px){ .metrics-row { grid-template-columns: 1fr 1fr; } }
+  .metric-card { background: var(--white); border: 1px solid var(--gray-200); border-radius: var(--radius-lg); padding: 16px; }
+  .metric-label { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--gray-400); margin-bottom: 6px; }
+  .metric-val { font-family: var(--font-display); font-size: 24px; color: var(--gray-900); }
+  .metric-delta { font-size: 11px; color: var(--teal-400); margin-top: 4px; display: flex; align-items: center; gap: 3px; }
+  .metric-delta svg { width: 11px; height: 11px; stroke: var(--teal-400); fill: none; stroke-width: 2.5; }
+  .admin-table-wrap { background: var(--white); border: 1px solid var(--gray-200); border-radius: var(--radius-lg); overflow: hidden; }
+  .admin-table-header { padding: 14px 18px; border-bottom: 1px solid var(--gray-100); display: flex; justify-content: space-between; align-items: center; }
+  .admin-table-title { font-size: 14px; font-weight: 600; color: var(--gray-900); }
+  table { width: 100%; border-collapse: collapse; }
+  thead tr { background: var(--gray-50); }
+  th { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .07em; color: var(--gray-400); padding: 10px 18px; text-align: left; }
+  td { padding: 12px 18px; font-size: 13px; color: var(--gray-700); border-top: 1px solid var(--gray-100); }
+  tr:hover td { background: var(--gray-50); }
+  .status-pill { padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; display: inline-block; }
+  .status-live { background: var(--teal-50); color: var(--teal-600); }
+  .status-upcoming { background: var(--blue-50); color: var(--blue-600); }
+  .status-sold { background: #FCEBEB; color: #A32D2D; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--blue-900); color: var(--blue-100);
+    padding: 48px 5% 32px; margin-top: 0;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+  @media(max-width:600px){ .footer-grid { grid-template-columns: 1fr 1fr; } }
+  .footer-brand { font-family: var(--font-display); font-size: 22px; color: white; margin-bottom: 10px; }
+  .footer-tagline { font-size: 13px; color: var(--blue-100); line-height: 1.6; }
+  .footer-col-title { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.5); margin-bottom: 14px; }
+  .footer-col a { display: block; font-size: 13px; color: var(--blue-100); text-decoration: none; margin-bottom: 8px; transition: color .15s; }
+  .footer-col a:hover { color: white; }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,.1); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: rgba(255,255,255,.4); flex-wrap: wrap; gap: 10px; }
+
+  /* page section labels */
+  .page-section-label {
+    font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--blue-600); background: var(--blue-50); border-radius: 999px;
+    padding: 4px 14px; display: inline-block; margin-bottom: 12px;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="#">
+    <div class="nav-logo">
+      <svg viewBox="0 0 24 24"><path d="M20 12V22H4V12"/><path d="M22 7H2v5h20V7z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></svg>
+    </div>
+    <span class="nav-name">TicketHub</span>
+  </a>
+  <div class="nav-links">
+    <a href="#">Events</a>
+    <a href="#">Organizers</a>
+    <a href="#">My tickets</a>
+    <a href="#">Help</a>
+  </div>
+  <div class="nav-actions">
+    <button class="btn btn-ghost btn-sm">Sign in</button>
+    <button class="btn btn-primary btn-sm">Get started</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Kenya's #1 event platform</div>
+    <h1>Book unforgettable experiences across East Africa</h1>
+    <p>From jazz nights to charity galas — discover events, pick your seat, and pay via M-Pesa in minutes.</p>
+
+    <div class="search-bar-wrap">
+      <div class="search-field">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" placeholder="Search events, venues…" />
+      </div>
+      <div class="search-cat">
+        <select>
+          <option>All categories</option>
+          <option>Music</option>
+          <option>Gala</option>
+          <option>Conference</option>
+          <option>Sports</option>
+        </select>
+      </div>
+      <button class="btn btn-primary">Search</button>
+    </div>
+
+    <div class="hero-actions">
+      <button class="btn btn-primary btn-lg">Browse all events</button>
+      <button class="btn btn-lg" style="background:rgba(255,255,255,.12);color:white;border:1px solid rgba(255,255,255,.25);">List your event</button>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div>
+      <div class="stat-num">12,000+</div>
+      <div class="stat-label">Tickets sold</div>
+    </div>
+    <div>
+      <div class="stat-num">240+</div>
+      <div class="stat-label">Events listed</div>
+    </div>
+    <div>
+      <div class="stat-num">80+</div>
+      <div class="stat-label">Organisers</div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS LISTING -->
+<section class="section" style="background:var(--white);">
+  <div class="section-header">
+    <h2 class="section-title">Upcoming events</h2>
+    <a href="#" class="section-link">View all →</a>
+  </div>
+  <div class="cat-pills">
+    <div class="cat-pill active">All</div>
+    <div class="cat-pill">Music</div>
+    <div class="cat-pill">Gala & Dinners</div>
+    <div class="cat-pill">Conferences</div>
+    <div class="cat-pill">Sports</div>
+    <div class="cat-pill">Comedy</div>
+    <div class="cat-pill">Art & Culture</div>
+  </div>
+  <div class="events-grid">
+
+    <div class="event-card">
+      <div class="event-thumb music">
+        <span class="event-badge badge-music">Music</span>
+        <svg viewBox="0 0 24 24" stroke="white" fill="none" stroke-width="1.5"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      </div>
+      <div class="event-body">
+        <div class="event-name">Nairobi Jazz Night — Summer Edition</div>
+        <div class="event-meta">
+          <div class="event-meta-row">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            Sat, 14 Jun 2026 · 7:00 PM
+          </div>
+          <div class="event-meta-row">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Alchemist Bar, Westlands
+          </div>
+        </div>
+        <div class="sold-bar-wrap">
+          <div class="sold-bar-label"><span>Availability</span><span>68% sold</span></div>
+          <div class="sold-bar"><div class="sold-bar-fill" style="width:68%"></div></div>
+        </div>
+        <div class="event-footer">
+          <div><div class="event-price">KES 1,500</div><div class="event-price-label">per ticket</div></div>
+          <button class="btn btn-primary btn-sm">Book now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="event-card">
+      <div class="event-thumb gala">
+        <span class="event-badge badge-gala">Gala</span>
+        <svg viewBox="0 0 24 24" stroke="white" fill="none" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+      </div>
+      <div class="event-body">
+        <div class="event-name">Annual Charity Dinner 2026</div>
+        <div class="event-meta">
+          <div class="event-meta-row">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            Sun, 22 Jun 2026 · 6:30 PM
+          </div>
+          <div class="event-meta-row">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Serena Hotel, Nairobi CBD
+          </div>
+        </div>
+        <div class="sold-bar-wrap">
+          <div class="sold-bar-label"><span>Availability</span><span>91% sold</span></div>
+          <div class="sold-bar"><div class="sold-bar-fill urgent" style="width:91%"></div></div>
+        </div>
+        <div class="event-footer">
+          <div><div class="event-price">KES 5,000</div><div class="event-price-label">per ticket</div></div>
+          <button class="btn btn-primary btn-sm">Book now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="event-card">
+      <div class="event-thumb conf">
+        <span class="event-badge badge-conf">Conference</span>
+        <svg viewBox="0 0 24 24" stroke="white" fill="none" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      </div>
+      <div class="event-body">
+        <div class="event-name">East Africa Tech Summit 2026</div>
+        <div class="event-meta">
+          <div class="event-meta-row">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            Sat–Sun, 5–6 Jul 2026
+          </div>
+          <div class="event-meta-row">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            KICC, Nairobi CBD
+          </div>
+        </div>
+        <div class="sold-bar-wrap">
+          <div class="sold-bar-label"><span>Availability</span><span>42% sold</span></div>
+          <div class="sold-bar"><div class="sold-bar-fill" style="width:42%"></div></div>
+        </div>
+        <div class="event-footer">
+          <div><div class="event-price">KES 3,000</div><div class="event-price-label">per ticket</div></div>
+          <button class="btn btn-primary btn-sm">Book now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="event-card">
+      <div class="event-thumb sport">
+        <span class="event-badge badge-sport">Sports</span>
+        <svg viewBox="0 0 24 24" stroke="white" fill="none" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/><path d="M2 12h20"/></svg>
+      </div>
+      <div class="event-body">
+        <div class="event-name">Gor Mahia vs AFC Leopards — Derby Night</div>
+        <div class="event-meta">
+          <div class="event-meta-row">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            Fri, 18 Jul 2026 · 4:00 PM
+          </div>
+          <div class="event-meta-row">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Nyayo National Stadium
+          </div>
+        </div>
+        <div class="sold-bar-wrap">
+          <div class="sold-bar-label"><span>Availability</span><span>55% sold</span></div>
+          <div class="sold-bar"><div class="sold-bar-fill" style="width:55%"></div></div>
+        </div>
+        <div class="event-footer">
+          <div><div class="event-price">KES 500</div><div class="event-price-label">per ticket</div></div>
+          <button class="btn btn-primary btn-sm">Book now</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- BOOKING FLOW -->
+<section class="section">
+  <div class="page-section-label">Booking flow — seat selection &amp; payment</div>
+  <div class="booking-wrap">
+    <div class="booking-header">
+      <div>
+        <div class="booking-event-name">Annual Charity Dinner 2026</div>
+        <div class="booking-event-meta">Serena Hotel, Nairobi &nbsp;·&nbsp; Sun 22 Jun 2026, 6:30 PM</div>
+      </div>
+      <div class="steps-bar">
+        <div class="step-item">
+          <div class="step-circle done">✓</div>
+          <span class="step-name done">Tickets</span>
+        </div>
+        <div class="step-sep"></div>
+        <div class="step-item">
+          <div class="step-circle active">2</div>
+          <span class="step-name active">Seats</span>
+        </div>
+        <div class="step-sep"></div>
+        <div class="step-item">
+          <div class="step-circle pending">3</div>
+          <span class="step-name pending">Extras</span>
+        </div>
+        <div class="step-sep"></div>
+        <div class="step-item">
+          <div class="step-circle pending">4</div>
+          <span class="step-name pending">Payment</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="booking-body">
+      <div class="booking-main">
+        <div style="font-size:14px;font-weight:600;color:var(--gray-900);margin-bottom:16px;">Select your seats</div>
+        <div class="seat-stage">Stage / Podium</div>
+        <div class="seat-map-wrap">
+          <div class="seat-grid" id="seatGrid"></div>
+          <div class="seat-legend">
+            <div class="legend-item"><div class="legend-dot" style="background:var(--gray-50);border:1px solid var(--gray-200)"></div> Available</div>
+            <div class="legend-item"><div class="legend-dot" style="background:var(--blue-600)"></div> Selected</div>
+            <div class="legend-item"><div class="legend-dot" style="background:var(--gray-200)"></div> Taken</div>
+            <div class="legend-item"><div class="legend-dot" style="background:var(--amber-50);border:1px solid var(--amber-100)"></div> VIP</div>
+          </div>
+        </div>
+
+        <div style="font-size:14px;font-weight:600;color:var(--gray-900);margin:24px 0 0;">Meal preference</div>
+        <div class="extras-grid">
+          <div class="extra-card selected" id="meal1" onclick="toggleExtra('meal1')">
+            <div class="extra-icon" style="background:var(--teal-50);">
+              <svg viewBox="0 0 24 24" stroke="#0F6E56"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>
+            </div>
+            <div><div class="extra-label">Chicken &amp; veg</div><div class="extra-price">Included</div></div>
+          </div>
+          <div class="extra-card" id="meal2" onclick="toggleExtra('meal2')">
+            <div class="extra-icon" style="background:var(--amber-50);">
+              <svg viewBox="0 0 24 24" stroke="#854F0B"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><path d="M6 1v3M10 1v3M14 1v3"/></svg>
+            </div>
+            <div><div class="extra-label">Fish fillet</div><div class="extra-price">Included</div></div>
+          </div>
+          <div class="extra-card" id="meal3" onclick="toggleExtra('meal3')">
+            <div class="extra-icon" style="background:var(--blue-50);">
+              <svg viewBox="0 0 24 24" stroke="#185FA5"><path d="M12 22V12M12 12C12 7 17 3 17 3s-1 5-5 9zM12 12C12 7 7 3 7 3s1 5 5 9z"/></svg>
+            </div>
+            <div><div class="extra-label">Vegetarian</div><div class="extra-price">Included</div></div>
+          </div>
+          <div class="extra-card" id="addon1" onclick="toggleExtra('addon1')">
+            <div class="extra-icon" style="background:#FBEAF0;">
+              <svg viewBox="0 0 24 24" stroke="#993556"><path d="M8 6l4-4 4 4"/><path d="M12 2v10.3"/><path d="M4.93 10.93A10 10 0 1021 12h-1"/></svg>
+            </div>
+            <div><div class="extra-label">Wine pairing</div><div class="extra-price">+ KES 800</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="booking-sidebar">
+        <div class="summary-card">
+          <div class="summary-title">Order summary</div>
+          <div class="summary-line"><span>2× General admission</span><span>KES 10,000</span></div>
+          <div class="summary-line muted" id="summaryMeal"><span>Chicken &amp; veg ×2</span><span>KES 0</span></div>
+          <div class="summary-line muted" id="summaryWine" style="display:none"><span>Wine pairing ×2</span><span>KES 1,600</span></div>
+          <div class="summary-line"><span>Seats: A4, A5</span><span>—</span></div>
+          <div class="summary-line"><span>Booking fee</span><span>KES 200</span></div>
+          <hr class="summary-divider" />
+          <div class="summary-total"><span>Total</span><span id="totalAmt">KES 10,200</span></div>
+        </div>
+
+        <div class="mpesa-prompt">
+          <div class="mpesa-logo">
+            <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+          </div>
+          <div class="mpesa-text">
+            <strong>Pay via M-Pesa STK Push</strong><br>
+            Enter your Safaricom number and we'll send a payment prompt instantly.
+          </div>
+        </div>
+
+        <div class="phone-input-row">
+          <input class="phone-input" type="tel" placeholder="07XX XXX XXX" style="flex:1" />
+        </div>
+
+        <button class="pay-btn" onclick="alert('M-Pesa STK Push sent! Check your phone.')">
+          <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+          Pay <span id="payAmt">KES 10,200</span>
+        </button>
+        <div class="secure-note">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Secured by Safaricom Daraja API
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONFIRMATION -->
+<section class="section" style="background:var(--teal-50);border-top:1px solid var(--teal-100);">
+  <div class="page-section-label" style="background:var(--teal-50);color:var(--teal-600);">Confirmation screen</div>
+  <div class="confirm-wrap" style="padding:0 0 20px;">
+    <div class="confirm-icon-wrap">
+      <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <div class="confirm-heading">Booking confirmed!</div>
+    <div class="confirm-sub">Your e-tickets have been sent to your email. See you there.</div>
+
+    <div class="ticket-stub">
+      <div class="stub-header">
+        <div class="stub-event">Annual Charity Dinner 2026</div>
+        <div class="stub-venue">Serena Hotel, Nairobi &nbsp;·&nbsp; 22 Jun 2026</div>
+      </div>
+      <div class="stub-body">
+        <div class="stub-fields">
+          <div class="stub-field"><label>Date</label><span>22 Jun 2026</span></div>
+          <div class="stub-field"><label>Time</label><span>6:30 PM</span></div>
+          <div class="stub-field"><label>Seats</label><span>A4, A5</span></div>
+          <div class="stub-field"><label>Tickets</label><span>2 × General</span></div>
+          <div class="stub-field"><label>Meal</label><span>Chicken &amp; veg</span></div>
+          <div class="stub-field"><label>Ref</label><span>#TH-20482</span></div>
+        </div>
+        <div class="stub-divider"></div>
+        <div class="stub-qr">
+          <div class="qr-grid" id="qrGrid"></div>
+          <div class="stub-ref">#TH-20482</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:12px;justify-content:center;margin-top:24px;">
+      <button class="btn btn-primary">Download PDF ticket</button>
+      <button class="btn btn-ghost">View all bookings</button>
+    </div>
+  </div>
+</section>
+
+<!-- ADMIN DASHBOARD -->
+<section class="section" style="background:var(--white);">
+  <div class="page-section-label">Admin dashboard</div>
+  <div class="admin-wrap">
+    <div class="admin-sidebar">
+      <div class="admin-brand">
+        <div class="nav-logo" style="width:28px;height:28px;">
+          <svg viewBox="0 0 24 24" style="width:14px;height:14px;" stroke="white" fill="none" stroke-width="2"><path d="M20 12V22H4V12"/><path d="M22 7H2v5h20V7z"/><path d="M12 22V7"/></svg>
+        </div>
+        <span class="admin-brand-name">TicketHub</span>
+      </div>
+      <div class="admin-nav-item active">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Dashboard
+      </div>
+      <div class="admin-nav-item">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        Events
+      </div>
+      <div class="admin-nav-item">
+        <svg viewBox="0 0 24 24"><path d="M20 12V22H4V12"/><path d="M22 7H2v5h20V7z"/></svg>
+        Tickets
+      </div>
+      <div class="admin-nav-item">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+        Customers
+      </div>
+      <div class="admin-nav-item">
+        <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        Reports
+      </div>
+      <div class="admin-nav-item">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93l-1.41 1.41M4.93 4.93l1.41 1.41M12 2v2M12 20v2M20 12h2M2 12h2M19.07 19.07l-1.41-1.41M4.93 19.07l1.41-1.41"/></svg>
+        Settings
+      </div>
+    </div>
+
+    <div class="admin-main">
+      <div class="admin-top">
+        <div class="admin-page-title">Dashboard</div>
+        <button class="btn btn-primary btn-sm">+ New event</button>
+      </div>
+
+      <div class="metrics-row">
+        <div class="metric-card">
+          <div class="metric-label">Total revenue</div>
+          <div class="metric-val">KES 847K</div>
+          <div class="metric-delta">
+            <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+            +18% this month
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Tickets sold</div>
+          <div class="metric-val">1,284</div>
+          <div class="metric-delta">
+            <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+            +24% this month
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Active events</div>
+          <div class="metric-val">8</div>
+          <div class="metric-delta" style="color:var(--gray-400);">
+            <svg viewBox="0 0 24 24" stroke="var(--gray-400)"><polyline points="18 15 12 9 6 15"/></svg>
+            3 upcoming
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Avg. fill rate</div>
+          <div class="metric-val">73%</div>
+          <div class="metric-delta">
+            <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+            +5% vs last month
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-table-wrap">
+        <div class="admin-table-header">
+          <div class="admin-table-title">Events overview</div>
+          <button class="btn btn-ghost btn-sm">Export CSV</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Event</th>
+              <th>Date</th>
+              <th>Sold / Cap.</th>
+              <th>Revenue</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Annual Charity Dinner 2026</td>
+              <td>22 Jun 2026</td>
+              <td>182 / 200</td>
+              <td>KES 910,000</td>
+              <td><span class="status-pill status-live">Live</span></td>
+            </tr>
+            <tr>
+              <td>Nairobi Jazz Night</td>
+              <td>14 Jun 2026</td>
+              <td>340 / 500</td>
+              <td>KES 510,000</td>
+              <td><span class="status-pill status-live">Live</span></td>
+            </tr>
+            <tr>
+              <td>East Africa Tech Summit</td>
+              <td>5–6 Jul 2026</td>
+              <td>126 / 300</td>
+              <td>KES 378,000</td>
+              <td><span class="status-pill status-upcoming">Upcoming</span></td>
+            </tr>
+            <tr>
+              <td>Gor Mahia vs AFC Leopards</td>
+              <td>18 Jul 2026</td>
+              <td>2,750 / 5,000</td>
+              <td>KES 1,375,000</td>
+              <td><span class="status-pill status-upcoming">Upcoming</span></td>
+            </tr>
+            <tr>
+              <td>Nairobi Comedy Festival</td>
+              <td>2 May 2026</td>
+              <td>600 / 600</td>
+              <td>KES 900,000</td>
+              <td><span class="status-pill status-sold">Sold out</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">TicketHub</div>
+      <div class="footer-tagline">Kenya's premier event ticketing platform. Discover, book, and experience the best events across East Africa — powered by M-Pesa.</div>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Discover</div>
+      <a href="#">All events</a>
+      <a href="#">Music</a>
+      <a href="#">Conferences</a>
+      <a href="#">Galas & Dinners</a>
+      <a href="#">Sports</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Organizers</div>
+      <a href="#">List an event</a>
+      <a href="#">Dashboard</a>
+      <a href="#">Pricing</a>
+      <a href="#">API docs</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Support</div>
+      <a href="#">Help center</a>
+      <a href="#">Contact us</a>
+      <a href="#">Privacy policy</a>
+      <a href="#">Terms of service</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 TicketHub Kenya. All rights reserved.</span>
+    <span>Payments secured by Safaricom M-Pesa Daraja API</span>
+  </div>
+</footer>
+
+<script>
+  const layout = [
+    { row:'A', seats:[0,0,1,0,0,0,1,0,0,0,1,0], vip:[true,true,true,true,true,true,true,true,true,true,true,true] },
+    { row:'B', seats:[0,1,0,0,1,0,0,1,0,0,1,0], vip:[false,false,false,false,false,false,false,false,false,false,false,false] },
+    { row:'C', seats:[1,0,0,1,0,0,1,0,0,1,0,1], vip:[false,false,false,false,false,false,false,false,false,false,false,false] },
+    { row:'D', seats:[0,0,1,0,1,0,0,1,0,0,1,0], vip:[false,false,false,false,false,false,false,false,false,false,false,false] },
+    { row:'E', seats:[0,1,0,1,0,0,1,0,0,1,0,1], vip:[false,false,false,false,false,false,false,false,false,false,false,false] },
+    { row:'F', seats:[1,0,0,0,1,0,1,0,0,0,1,0], vip:[false,false,false,false,false,false,false,false,false,false,false,false] },
+  ];
+
+  const selected = new Set();
+  const BASE = 10000;
+  const FEE = 200;
+
+  function buildSeats() {
+    const grid = document.getElementById('seatGrid');
+    layout.forEach(r => {
+      const rowDiv = document.createElement('div');
+      rowDiv.className = 'seat-row';
+      const lbl = document.createElement('div');
+      lbl.className = 'row-lbl'; lbl.textContent = r.row;
+      rowDiv.appendChild(lbl);
+      r.seats.forEach((taken, i) => {
+        if (i === 6) { const aisle = document.createElement('div'); aisle.className = 'seat-aisle'; rowDiv.appendChild(aisle); }
+        const s = document.createElement('div');
+        s.className = 'seat' + (taken ? ' taken' : (r.vip[i] ? ' vip' : ''));
+        const id = r.row + (i+1);
+        s.dataset.id = id;
+        if (!taken) {
+          s.addEventListener('click', () => toggleSeat(s, id, r.vip[i]));
+        }
+        rowDiv.appendChild(s);
+      });
+      grid.appendChild(rowDiv);
+    });
+  }
+
+  function toggleSeat(el, id, isVip) {
+    if (selected.has(id)) { selected.delete(id); el.classList.remove('selected'); }
+    else if (selected.size < 2) { selected.add(id); el.classList.add('selected'); }
+    updateTotal();
+  }
+
+  let wineAdded = false;
+  function toggleExtra(id) {
+    const el = document.getElementById(id);
+    el.classList.toggle('selected');
+    if (id === 'addon1') { wineAdded = el.classList.contains('selected'); updateTotal(); }
+    if (id === 'meal2' || id === 'meal3') {
+      ['meal1','meal2','meal3'].forEach(m => document.getElementById(m).classList.remove('selected'));
+      el.classList.add('selected');
+    }
+  }
+
+  function updateTotal() {
+    const wine = wineAdded ? 1600 : 0;
+    const total = BASE + FEE + wine;
+    const fmt = 'KES ' + total.toLocaleString();
+    document.getElementById('totalAmt').textContent = fmt;
+    document.getElementById('payAmt').textContent = fmt;
+    const wineRow = document.getElementById('summaryWine');
+    if (wineRow) wineRow.style.display = wineAdded ? '' : 'none';
+  }
+
+  function buildQR() {
+    const pattern = [
+      [1,1,1,1,1,1,1,0,1,1,1,1,1,1,1],
+      [1,0,0,0,0,0,1,0,1,0,0,0,0,0,1],
+      [1,0,1,1,1,0,1,0,1,0,1,1,1,0,1],
+      [1,0,1,1,1,0,1,0,1,0,1,1,1,0,1],
+      [1,0,0,0,0,0,1,0,1,0,0,0,0,0,1],
+      [1,1,1,1,1,1,1,0,1,1,1,1,1,1,1],
+      [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+      [1,0,1,1,0,0,1,1,0,1,1,0,1,0,1],
+      [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+      [1,1,1,1,1,1,1,0,1,0,1,0,1,1,0],
+      [1,0,0,0,0,0,1,0,0,1,0,1,0,0,1],
+      [1,0,1,1,1,0,1,0,1,0,1,0,0,1,0],
+      [1,0,1,1,1,0,1,0,0,1,0,1,1,0,1],
+      [1,0,0,0,0,0,1,0,1,0,1,0,0,1,0],
+      [1,1,1,1,1,1,1,0,0,1,0,1,1,0,1],
+    ];
+    const g = document.getElementById('qrGrid');
+    if (!g) return;
+    g.style.gridTemplateColumns = 'repeat(15, 6px)';
+    g.style.gridTemplateRows = 'repeat(15, 6px)';
+    pattern.forEach(row => {
+      row.forEach(cell => {
+        const d = document.createElement('div');
+        d.className = 'qr-cell' + (cell ? '' : ' w');
+        g.appendChild(d);
+      });
+    });
+  }
+
+  buildSeats();
+  buildQR();
+  setTimeout(() => {
+    const s1 = document.querySelector('[data-id="A4"]');
+    const s2 = document.querySelector('[data-id="A5"]');
+    if (s1 && !s1.classList.contains('taken')) { selected.add('A4'); s1.classList.add('selected'); }
+    if (s2 && !s2.classList.contains('taken')) { selected.add('A5'); s2.classList.add('selected'); }
+  }, 100);
+</script>
+
+</body>
+</html>
